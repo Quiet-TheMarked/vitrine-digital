@@ -1,0 +1,23 @@
+export const CAPS={cards:15,photos:30,updates:1,ai:20};
+export const SKINS=['auto','barber','restaurant','clothing','clinic'];
+export const HEROES=['split','photo','overlay','strip'];
+export const CARD_TYPES={auto:['service','portfolio'],barber:['service','portfolio'],restaurant:['menu'],clothing:['product','portfolio'],clinic:['service']};
+export function clean(value,max=120){if(typeof value!=='string'||!value.trim()||value.length>max)throw Error('INVALID_TEXT');return value.trim();}
+export function validate(input){
+ const d={name:clean(input.name),category:clean(input.category,80),region:clean(input.region,100),address:clean(input.address,240),hours:clean(input.hours,240),whatsapp:String(input.whatsapp||'').replace(/\D/g,''),skin:input.skin,hero:input.hero,cardType:input.cardType,tagline:input.tagline?clean(input.tagline,140):'',consent:input.consent===true,accent:input.accent||'#b6884b'};
+ if(!/^55\d{10,11}$/.test(d.whatsapp))throw Error('INVALID_WHATSAPP');
+ if(!SKINS.includes(d.skin)||!HEROES.includes(d.hero)||!CARD_TYPES[d.skin].includes(d.cardType))throw Error('INVALID_CONFIGURATION');
+ if(!/^#[a-f\d]{6}$/i.test(d.accent))throw Error('INVALID_ACCENT');
+ if(!d.consent)throw Error('PUBLICATION_APPROVAL_REQUIRED');
+ if(!Array.isArray(input.items)||input.items.length<5||input.items.length>CAPS.cards)throw Error('ITEMS_5_TO_15');
+ d.items=input.items.map((item,i)=>({id:String(i),title:clean(item.title,80),description:clean(item.description,220),price:item.price?clean(item.price,40):'',duration:item.duration?clean(item.duration,40):''}));
+ return d;
+}
+export const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const categoryMarks={auto:'M3 14v-4l2-5h14l2 5v4M3 10h18M6 14v3M18 14v3M6 12h2M16 12h2',barber:'M8 8l11 11M8 16L19 5M4 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6M4 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6',restaurant:'M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 3v18M18 3c-5 3-5 10 0 10',clothing:'M8 3L2 7l3 5 3-2v11h8V10l3 2 3-5-6-4-4 3-4-3',clinic:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'};
+const categoryIcon=skin=>`<svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${categoryMarks[skin]}"></path></svg>`;
+export function renderStorefront(record,photos=[]){const d=JSON.parse(record.content);const e=escape;const image=i=>photos.find(p=>p.item===String(i));
+ return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${e(d.name)} | Vitrine Digital</title><link rel="icon" href="/assets/favicon.svg?v=3"><link rel="stylesheet" href="/locked.css"><body class="skin-${d.skin} hero-${d.hero} card-${d.cardType}" style="--accent:${e(d.accent)}"><header><a href="https://vitrine-digital.viniguicoelho.chatgpt.site/empresas/">Vitrine Digital</a><span>${record.published?'Negócio parceiro':'Prévia privada'}</span></header><main><section class="store-hero"><div><p>${e(d.category)} · ${e(d.region)}</p><h1>${e(d.name)}</h1><p>${e(d.tagline)}</p><a class="contact" href="https://wa.me/${d.whatsapp}">Falar no WhatsApp</a></div>${photos[0]?`<img src="${e(photos[0].url)}" alt="${e(d.name)}">`:`<div class="placeholder" aria-label="Fotos em breve">${categoryIcon(d.skin)}<span>Fotos em breve</span></div>`}</section>${record.status==='placeholder'&&record.published?'<p class="notice">A vitrine está ativa. O conteúdo completo será publicado após o envio pelo consultor.</p>':''}<section class="cards">${d.items.map((item,i)=>`<article>${image(i)?`<img src="${e(image(i).url)}" alt="${e(item.title)}">`:`<div class="placeholder">${categoryIcon(d.skin)}<span>Fotos em breve</span></div>`}<div><h2>${e(item.title)}</h2><p>${e(item.description)}</p>${d.cardType!=='portfolio'?`<strong>${e(item.price)}</strong><small>${e(item.duration)}</small>`:''}</div></article>`).join('')}</section><section class="info"><h2>Informações</h2><p>${e(d.address)}</p><p>${e(d.hours)}</p></section></main><footer>Prévia de vitrine · Configuração pelo consultor</footer></body></html>`;
+}
+export function monthKey(date=new Date()){return date.toISOString().slice(0,7);}
+export function jpegDimensions(bytes){if(bytes[0]!==255||bytes[1]!==216)throw Error('JPEG_REQUIRED');let pos=2;while(pos+8<bytes.length){if(bytes[pos++]!==255)continue;const marker=bytes[pos++];if(marker===217||marker===218)break;const size=(bytes[pos]<<8)|bytes[pos+1];if(size<2)break;if([192,193,194].includes(marker))return {height:(bytes[pos+3]<<8)|bytes[pos+4],width:(bytes[pos+5]<<8)|bytes[pos+6]};pos+=size;}throw Error('INVALID_JPEG');}
