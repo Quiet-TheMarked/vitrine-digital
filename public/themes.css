@@ -1,0 +1,63 @@
+/* Theme choice controls and consumer discovery share the existing design system. */
+.theme-toggle{flex-shrink:0;min-height:44px;min-width:54px;padding:8px 12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:24px;font-size:.8rem;font-weight:750}
+.theme-toggle:hover{border-color:var(--gold)}
+.header-inner{gap:18px}.header-inner nav{gap:17px}
+.discovery-hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:65px;padding-block:65px}
+.discovery-hero h1{font-size:clamp(2.6rem,4.3vw,4.2rem);max-width:710px;margin-bottom:25px}
+.discovery-hero>div>p:not(.eyebrow){color:var(--muted);font-size:1.05rem;line-height:1.9;max-width:580px}
+.discovery-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.discovery-mosaic a{position:relative;overflow:hidden;border-radius:18px;min-height:170px;background:#19181d}
+.discovery-mosaic a:first-child{grid-row:span 2}
+.discovery-mosaic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.discovery-mosaic a:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,#0d0d10ed)}
+.discovery-mosaic span{position:absolute;bottom:18px;left:18px;right:12px;z-index:1;color:#fff}
+.discovery-mosaic strong{display:block;font-size:.95rem;line-height:1.4;margin-top:8px}.discovery-mosaic small{font-size:.75rem;color:#eee1ce}
+.discovery-mosaic .icon{color:#f3cc94}
+.guide-home{padding-block:25px 0}.guide-home>h2{font-size:1.9rem;margin-bottom:28px}
+.business-entry{display:grid;grid-template-columns:1.2fr 1fr;gap:90px}.business-entry h3{font-size:1.65rem}.business-entry p{line-height:1.9}.business-entry .button{margin-top:15px}
+html[data-theme=light]{color-scheme:light;--bg:#faf8f4;--surface:#fff;--raised:#eee9e2;--text:#26212c;--muted:#625b68;--gold:#78501f;--border:#cbc3ce;--cream:#eee8df;--ink:#211f26;scrollbar-color:#8a7660 #eee9e2}
+html[data-theme=light] .site-header,html[data-theme=light] .site-footer{background:#fffcf8;border-color:#d8d0db}
+html[data-theme=light] .header-inner nav,html[data-theme=light] .header-inner nav.open{background:#fffcf8}
+html[data-theme=light] .header-inner nav>a,html[data-theme=light] .footer-links{color:#514758}
+html[data-theme=light] .header-inner nav>a[aria-current],html[data-theme=light] .header-inner nav>a:hover,html[data-theme=light] .text-link{color:#78501f}
+html[data-theme=light] .footer-bottom,html[data-theme=light] .card-bottom{border-color:#d8d0db}
+html[data-theme=light] :is(.panel,.business-card,.plan,.plan.featured,.directory-filters,.service-teaser,.demo-content.garage .panel,.booking-panel,.cart-panel,.profile-services li,.directory-preview,.demo-explainer){background:#fff;border-color:#cec3d0;box-shadow:0 6px 24px #30213708}
+html[data-theme=light] :is(.section-intro,.card-body>p:not(.category),.category,.card-bottom>span,.small-label,.small-note,.service-heading>p,.service-detail dd,.how-content article p,.plan>p:not(.price),.contact-info>p,.contact-context,.booking-panel>p,.message-preview>div>p,.reception>div>p:not(.eyebrow),.service-menu small,.pizza-menu p,#cart-items>p,.result p,.profile-services p,.footer-main>div>p,.footer-bottom,.card-capabilities li){color:#625b68}
+html[data-theme=light] :is(.service-detail dt,.card-capabilities h4,.plan .price,.profile-layout h3,.service-menu>div>strong,.demo-content.garage .service-menu>div>strong,.pizza-menu strong,.cart-total>strong,.menu-category,.business-info strong){color:#78501f}
+html[data-theme=light] :is(.service-detail,.service-menu>div,.demo-content.garage .service-menu>div,.business-info,.pizza-menu article,.cart-total,.cart-row,.card-capabilities,.contact-context,.package-item,.package-overview,.chat-log,.copy-summary){border-color:#d4cbd5}
+html[data-theme=light] :is(input,select,textarea){background-color:#fff;color:#26212c;border-color:#b9aabe;color-scheme:light}
+html[data-theme=light] select option{background:#fff;color:#26212c}
+html[data-theme=light] input::placeholder{color:#736878}
+html[data-theme=light] .secondary{background:#fff8;border-color:#998a9f;color:#403347}
+html[data-theme=light] .secondary:is(:hover,:focus-visible,:active){color:#6c4419;border-color:#78501f;background:#f1dfc4}
+html[data-theme=light] :is(.badge,.badge.partial,.badge.planned,.notice,.contact-disclosure,.promotion){background:#f4eee6;color:#674c2d;border-color:#cdb99b}
+html[data-theme=light] .promotion p:last-child{color:#674c2d}
+html[data-theme=light] .result{background:#fbf4e7;border-color:#b18b50}
+html[data-theme=light] .result h3{color:#68451b}html[data-theme=light] .result dd{color:#26212c}
+html[data-theme=light] .form-error{color:#a32a23}
+html[data-theme=light] .menu-filters button{background:#fff;color:#58415c;border-color:#ae9cb5}
+html[data-theme=light] .menu-filters button[aria-pressed=true]{background:#f2d4a5;color:#2b1c10;border-color:#a57b44}
+html[data-theme=light] .chat-log>p{background:#edf1f4;border-color:#b4c1cb;color:#2b3f4e}
+html[data-theme=light] .chat-log>p>strong{color:#304f65}html[data-theme=light] .chat-log .user{background:#f4ebdc;color:#493a29}
+html[data-theme=light] .cart-row button{background:#fff;color:#493a29}
+html[data-theme=light] .demo-banner{background:#eee4d3;border-color:#cbb38b}html[data-theme=light] .demo-banner p{color:#5a4121}
+html[data-theme=light] .closing{background:#f3eee8;border-color:#d8d0db}
+html[data-theme=light] .closing p{color:#625b68}
+html[data-theme=light] .faq-page .faq-list details{border-color:#c8bdce}
+html[data-theme=light] .faq-page .faq-list details>p{color:#625b68}
+html[data-theme=light] #empty-results{background:#eee8df}
+/* Photographic industry mastheads remain deliberately dark for image contrast. */
+html[data-theme=light] .demo-hero{color:#fff7ed}
+html[data-theme=light] .demo-hero .eyebrow{color:#f3cc94}
+html[data-theme=light] .demo-hero .demo-description{color:#f0e7dc}
+@media(max-width:1250px){.header-inner{gap:12px}.header-inner nav{gap:12px}.theme-toggle{min-width:48px;padding-inline:9px}.discovery-hero{gap:40px}.business-entry{gap:50px}}
+@media(max-width:760px){.discovery-hero{grid-template-columns:1fr;padding-block:40px;gap:30px}.discovery-hero h1{font-size:2.7rem}.discovery-mosaic{gap:12px}.discovery-mosaic a{min-height:145px}.business-entry{grid-template-columns:1fr;gap:35px}.header-inner{gap:8px}.brand{font-size:.95rem;gap:7px}.theme-toggle{font-size:.7rem;padding:6px;min-width:44px}.language-switch{margin-left:auto}.language-switch a{padding-inline:5px}.menu-toggle{min-width:38px;min-height:44px}.guide-home>h2{font-size:1.7rem}}
+@media(max-width:420px){.brand{font-size:.85rem;gap:5px}.brand-mark{width:24px;height:24px}.header-inner{gap:6px}.language-switch a{min-width:36px;font-size:.55rem}.theme-toggle{font-size:.65rem;min-width:40px}.discovery-hero h1{font-size:2.5rem}}
+html[data-theme=light] .image-label{color:#f7f5f0}
+html[data-theme=light] .dark{color:#f7f5f0}
+html[data-theme=light] .card-image:after{background:linear-gradient(transparent 75%,#fff)}
+html[data-theme=light] .service-teaser :is(.small-label,.icon){color:#78501f}
+html[data-theme=light] .service-teaser p{color:#625b68}
+html[data-theme=light] :focus-visible{outline-color:#76501f}
+html[data-theme=light] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236d5978' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")}
+html[data-theme=light] :is(.pizza-flow .eyebrow,.promotion .eyebrow){color:#78501f}
